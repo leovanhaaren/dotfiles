@@ -42,7 +42,8 @@ if [[ $OSTYPE == darwin* && -o interactive && -t 0 && -t 1 && -z ${SKIP_KEYCHAIN
 fi
 
 # SSH keys
-export SSH_AUTH_SOCK="$HOME/.ssh/proton-pass-ssh-agent.sock"
+export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+#export SSH_AUTH_SOCK="$HOME/.ssh/proton-pass-ssh-agent.sock"
 if [[ -x "$DOTFILES_DIR/scripts/ssh-load-keys.sh" ]] && \
   command -v pass-cli >/dev/null 2>&1 && \
   command -v ssh-add >/dev/null 2>&1; then
