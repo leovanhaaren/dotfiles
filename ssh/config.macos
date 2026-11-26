@@ -64,7 +64,8 @@ Host docker.local
 # .zshrc, such as launchd services and GUI apps, reach the same agent.
 Host *
   UserKnownHostsFile ~/.ssh/known_hosts ~/.ssh/known_hosts.base
-  IdentityAgent ~/.ssh/proton-pass-ssh-agent.sock
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+#  IdentityAgent ~/.ssh/proton-pass-ssh-agent.sock
 
 Host 192.168.1.134 homeassistant.local
   User root
