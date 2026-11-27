@@ -127,12 +127,12 @@ describe("lifecycle correctness", () => {
     expect(read(".config/aerospace/aerospace.toml")).toContain("alt-a = 'workspace a'");
   });
 
-  test("processes that never read .zshrc reach the Proton Pass SSH agent", () => {
-    const socket = "/.ssh/proton-pass-ssh-agent.sock";
+  test("processes that never read .zshrc reach the 1Password SSH agent", () => {
+    const socket = "/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
     const setenv = `/bin/launchctl setenv SSH_AUTH_SOCK "$HOME${socket}"`;
 
     const hostAll = read("ssh/config.macos").split(/^Host \*$/m)[1] ?? "";
-    expect(hostAll).toContain(`IdentityAgent ~${socket}`);
+    expect(hostAll).toMatch(new RegExp(`^  IdentityAgent "~${socket.replaceAll(".", "\\.")}"$`, "m"));
 
     // Classic and Nix paths install the same LaunchAgent command.
     expect(read("launchd/nl.leovanhaaren.ssh-auth-sock.plist")).toContain(`<string>${setenv}</string>`);
