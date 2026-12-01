@@ -129,16 +129,15 @@ describe("lifecycle correctness", () => {
 
   test("processes that never read .zshrc reach the 1Password SSH agent", () => {
     const socket = "/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
-    const setenv = `/bin/launchctl setenv SSH_AUTH_SOCK "$HOME${socket}"`;
 
     const hostAll = read("ssh/config.macos").split(/^Host \*$/m)[1] ?? "";
     expect(hostAll).toMatch(new RegExp(`^  IdentityAgent "~${socket.replaceAll(".", "\\.")}"$`, "m"));
 
-    // Classic and Nix paths install the same LaunchAgent command.
-    expect(read("launchd/nl.leovanhaaren.ssh-auth-sock.plist")).toContain(`<string>${setenv}</string>`);
-    expect(read("modules/home/ssh-agent.nix")).toContain(`''${setenv}''`);
-    expect(read("modules/home/default.nix")).toContain("./ssh-agent.nix");
-    expect(read("scripts/mac.sh")).toContain("launchd/nl.leovanhaaren.ssh-auth-sock.plist");
-    expect(read(".stow-local-ignore")).toMatch(/^\^launchd\$$/m);
+    // .zshrc is the single source of SSH_AUTH_SOCK; no LaunchAgent sets it.
+    expect(read(".zshrc")).toContain(`export SSH_AUTH_SOCK="$HOME${socket}"`);
+    expect(existsSync(join(root, "launchd"))).toBeFalse();
+    expect(existsSync(join(root, "modules/home/ssh-agent.nix"))).toBeFalse();
+    expect(read("modules/home/default.nix")).not.toContain("ssh-agent.nix");
+    expect(read("scripts/mac.sh")).not.toContain("SSH_AUTH_SOCK");
   });
 });
