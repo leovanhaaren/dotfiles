@@ -7,10 +7,40 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "status_bar": {
+    "experimental.show": true
+  },
+  "fast_scroll_sensitivity": 3.0,
+  "gutter": {
+    "line_numbers": true
+  },
+  "minimap": {
+    "show": "never"
+  },
+  "autosave": "on_window_change",
+  "auto_indent_on_paste": true,
+  "linked_edits": true,
+  "show_edit_predictions": true,
+  "format_on_save": "on",
+  "soft_wrap": "none",
+  "tab_size": 2,
   "collaboration_panel": {
     "dock": "left"
   },
   "agent": {
+    "button": false,
+    "enabled": false,
     "dock": "right",
     "favorite_models": [],
     "model_parameters": []
@@ -20,20 +50,25 @@
   },
   "icon_theme": "Material Icon Theme",
   "ui_font_family": "JetBrains Mono",
-  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_family": "Fira Code",
   "ui_font_size": 16,
-  "buffer_font_size": 13,
+  "buffer_font_size": 14.0,
   "base_keymap": "VSCode",
   "vim_mode": false,
   "relative_line_numbers": "enabled",
   "theme": {
     "mode": "dark",
     "light": "macOS Classic Light",
-    "dark": "Xcode High Contrast Dark"
+    "dark": "Ayu Dark"
     // "light": "Gruvbox Light Soft",
     // "dark": "Xcode High Contrast Darker",
   },
   "terminal": {
+    "line_height": {
+      "custom": 1.1
+    },
+    "font_family": "MesloLGS NF",
+    "font_size": 12.0,
     "detect_venv": {
       "on": {
         "directories": [".env", "env", ".venv", "venv"],

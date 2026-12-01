@@ -98,13 +98,34 @@ if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)
 [[ -d "$HOME/.opencode/bin" ]] && export PATH="$HOME/.opencode/bin:$PATH"
 
 # Homebrew Zsh plugins
-# Syntax highlighting must be loaded after the other Zsh integrations.
+# Syntax highlighting must be loaded after the other Zsh integrations,
+# except history-substring-search, which must be loaded after it.
 if command -v brew >/dev/null 2>&1; then
   _BREW_PREFIX="${HOMEBREW_PREFIX:-$(brew --prefix)}"
-  [[ -r "$_BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+  if [[ -r "$_BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    # Fall back to completion candidates when history has no match.
+    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
     source "$_BREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    # Tab accepts a visible suggestion, otherwise runs normal completion.
+    _tab_accept_or_complete() {
+      if [[ -n $POSTDISPLAY ]]; then
+        zle autosuggest-accept
+      else
+        zle expand-or-complete
+      fi
+    }
+    zle -N _tab_accept_or_complete
+    bindkey '^I' _tab_accept_or_complete
+  fi
   [[ -r "$_BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
     source "$_BREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  if [[ -r "$_BREW_PREFIX/share/zsh-history-substring-search/zsh-history-substring-search.zsh" ]]; then
+    source "$_BREW_PREFIX/share/zsh-history-substring-search/zsh-history-substring-search.zsh"
+    bindkey '^[[A' history-substring-search-up
+    bindkey '^[[B' history-substring-search-down
+    bindkey '^[OA' history-substring-search-up
+    bindkey '^[OB' history-substring-search-down
+  fi
   unset _BREW_PREFIX
 fi
 
