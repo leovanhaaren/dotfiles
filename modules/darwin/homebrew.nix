@@ -61,6 +61,8 @@
     ];
 
     casks = [
+      # Git signs commits through its op-ssh-sign on every host.
+      "1password"
       "ardia-browser/tap/ardia"
       "blender"
       "bruno"

@@ -139,5 +139,15 @@ describe("lifecycle correctness", () => {
     expect(existsSync(join(root, "modules/home/ssh-agent.nix"))).toBeFalse();
     expect(read("modules/home/default.nix")).not.toContain("ssh-agent.nix");
     expect(read("scripts/mac.sh")).not.toContain("SSH_AUTH_SOCK");
+
+    // Git signs through 1Password itself, since ssh-keygen reads only SSH_AUTH_SOCK.
+    const signing = Bun.spawnSync(["/usr/bin/git", "config", "--file", join(root, ".gitconfig"), "--get", "gpg.ssh.program"]);
+    expect(signing.stdout.toString().trim()).toBe("/Applications/1Password.app/Contents/MacOS/op-ssh-sign");
+    // The default comes before the work include, since the last value wins, so a work signer it names applies.
+    const gitconfig = read(".gitconfig");
+    expect(gitconfig.indexOf("program = /Applications/1Password.app")).toBeLessThan(gitconfig.indexOf("[includeIf"));
+    // Every host installs the app that provides it, not only the work layer.
+    expect(read("modules/darwin/homebrew.nix")).toContain('      "1password"\n');
+    expect(read("homebrew/Brewfile.base")).toContain('cask "1password"\n');
   });
 });

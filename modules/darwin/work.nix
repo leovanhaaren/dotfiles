@@ -15,7 +15,6 @@
     "datadog-labs/pack/pup"
   ];
   homebrew.casks = [
-    "1password"
     "1password-cli"
     "session-manager-plugin"
   ];

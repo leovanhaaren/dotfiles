@@ -25,6 +25,12 @@
 [url "git@github.com:"]
     insteadOf = https://github.com/
 
+# Sign through 1Password directly: ssh-keygen reads only SSH_AUTH_SOCK, and
+# processes launchd starts, which never read .zshrc, inherit the wrong socket.
+# Before the ksyos include, so a work signer it names wins.
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+
 # Override for user and signing config for ksyos
 [includeIf "hasconfig:remote.*.url:git@github.com-ksyos:Ksyos/**"]
     path = ~/.config/git/ksyos.gitconfig

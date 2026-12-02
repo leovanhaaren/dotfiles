@@ -93,7 +93,7 @@ The Zsh configuration sources both from Homebrew after Oh My Zsh loads, because 
 
 ### Applications
 - **homebrew/Brewfile.base** - Primary Homebrew package set
-- **homebrew/Brewfile.work** - Work-specific packages (1Password, AWS, etc.)
+- **homebrew/Brewfile.work** - Work-specific packages (1Password CLI, AWS, etc.)
 - **vscode/settings.json** - VS Code editor settings (symlinked manually on each OS)
 - **vscode/extensions.list** - VS Code extensions captured by the repository pre-commit hook
 
@@ -319,7 +319,7 @@ Machine-local credentials and application state are preserved separately:
 
 Brewfiles are stored under `homebrew/`:
 - **Brewfile.base** - Primary package set for the main machine
-- **Brewfile.work** - Work-specific packages (1Password, AWS CLI, etc.)
+- **Brewfile.work** - Work-specific packages (1Password CLI, AWS CLI, etc.)
 
 ### Repair the moshi-hook service
 
@@ -400,9 +400,11 @@ chmod +x bin/* scripts/*.sh scripts/tests/*.sh
 ```
 
 ### 1Password SSH signing not working
+Git signs through 1Password's `op-ssh-sign`, set in `.gitconfig`, so signing does not depend on `SSH_AUTH_SOCK`.
+Check which signer applies and that it exists:
 ```bash
-# Set local SSH program for specific repo
-git config --local gpg.ssh.program "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+git config --show-origin --get gpg.ssh.program
+ls -l "$(git config --get gpg.ssh.program)"
 ```
 
 ## Credits

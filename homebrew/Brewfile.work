@@ -11,6 +11,5 @@ brew "pup"
 brew "rclone"
 
 # Desktop Applications (Casks)
-cask "1password"
 cask "1password-cli"
 cask "session-manager-plugin"

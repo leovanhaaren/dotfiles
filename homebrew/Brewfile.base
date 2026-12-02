@@ -70,6 +70,8 @@ brew "railway"
 # gh extension install dlvhdr/gh-dash
 
 # Desktop Applications (Casks)
+# Git signs commits through its op-ssh-sign on every host.
+cask "1password"
 cask "ardia-browser/tap/ardia"
 cask "blender"
 cask "bruno"
